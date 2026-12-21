@@ -12,11 +12,11 @@ try {
     await page.locator(".loader button").click({timeout:8000});
     await page.mouse.move(width - 25, height / 2);
     await page.waitForTimeout(1800);
-    const box = await page.locator(".portrait img").boundingBox();
-    const face = (box.x + box.width * 0.49) / width;
-    console.log(width, "face position", face);
+    const box = await page.locator(".heroSketch svg").boundingBox();
+    const center = (box.x + box.width * 0.49) / width;
+    console.log(width, "sketch center", center);
     await page.screenshot({path:"test-results/skip"+width+".png"});
-    assert(face > .54 && face < .88);
+    assert(center > .54 && center < .88);
     await page.close();
   }
 } finally {

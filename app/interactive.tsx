@@ -1,7 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { ArrowUpRight, Copy, Menu, X, Plus } from "lucide-react";
+import {
+  ArrowUpRight,
+  Copy,
+  Menu,
+  X,
+  ArrowLeft,
+  ArrowRight,
+} from "lucide-react";
 import { person as p, filters, projects, demo, archive } from "./data";
 export const Atmosphere = dynamic(() => import("./stars"), { ssr: false });
 const Network = dynamic(() => import("./network"), {
@@ -108,10 +115,18 @@ const entries = [
 ];
 export function Work() {
   const [filter, set] = useState(0),
+    [position, turn] = useState(0),
     [index, select] = useState(0),
     ref = useRef<HTMLDialogElement>(null);
   const project = projects[index];
   const entry = entries[index];
+  const visible = entries.filter(
+    (item) => !filter || item.tags.includes(filter),
+  );
+  const card = visible[position];
+  const step = (direction: number) =>
+    turn((value) => (value + direction + visible.length) % visible.length);
+  const swipe = useRef<number | null>(null);
   function show(i: number, event: React.MouseEvent<HTMLButtonElement>) {
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = event.detail ? event.clientX : bounds.left + bounds.width / 2;
@@ -163,36 +178,62 @@ export function Work() {
             sketch came to life and responded to gestures.
           </p>
         </a>
-        <h3>Project archive</h3>
-        <div className="flex flex-wrap gap-2 my-7">
-          {filters.map((f, i) => (
-            <button
-              className="pill"
-              aria-pressed={filter === i}
-              key={f}
-              onClick={() => set(i)}
+        <section id="archive" className="deck" aria-label="Project archive">
+          <div className="deckTop">
+            <h3>Project archive</h3>
+            <select
+              aria-label="Project category"
+              value={filter}
+              onChange={(event) => {
+                set(Number(event.target.value));
+                turn(0);
+              }}
             >
-              {f}
+              {filters.map((name, i) => (
+                <option key={name} value={i}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div
+            className="deckCard"
+            onTouchStart={(event) => {
+              swipe.current = event.touches[0].clientX;
+            }}
+            onTouchEnd={(event) => {
+              if (swipe.current !== null) {
+                const delta = event.changedTouches[0].clientX - swipe.current;
+                if (Math.abs(delta) > 50) step(delta < 0 ? 1 : -1);
+              }
+              swipe.current = null;
+            }}
+          >
+            <div key={card.title} className="deckPage" aria-live="polite">
+              <small>{filters[card.tags[0]]}</small>
+              <h4>{card.title}</h4>
+              <p>{card.summary}</p>
+            </div>
+            <button
+              className="pill primary"
+              aria-haspopup="dialog"
+              onClick={(event) => show(entries.indexOf(card), event)}
+            >
+              Open project <ArrowUpRight />
             </button>
-          ))}
-        </div>
-        <ul className="archiveList">
-          {entries.map(
-            (item, i) =>
-              (!filter || item.tags.includes(filter)) && (
-                <li key={item.title}>
-                  <button
-                    className="row"
-                    aria-haspopup="dialog"
-                    onClick={(event) => show(i, event)}
-                  >
-                    {item.title}
-                    <Plus aria-hidden />
-                  </button>
-                </li>
-              ),
-          )}
-        </ul>
+          </div>
+          <div className="deckNav">
+            <span>
+              {String(position + 1).padStart(2, "0")} / {visible.length}
+            </span>
+            <button aria-label="Previous project" onClick={() => step(-1)}>
+              <ArrowLeft />
+            </button>
+            <button aria-label="Next project" onClick={() => step(1)}>
+              <ArrowRight />
+            </button>
+          </div>
+        </section>
       </div>
       <dialog
         className="projectSplash"

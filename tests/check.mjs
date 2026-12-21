@@ -45,7 +45,7 @@ try {
       await page.evaluate(() => [
         document.body.scrollWidth,
         document.querySelector("h1").getBoundingClientRect().width,
-        document.querySelector(".portrait").getBoundingClientRect().top,
+        document.querySelector(".heroSketch").getBoundingClientRect().top,
       ]),
     );
     assert.equal(await page.evaluate(() => document.body.scrollWidth), width);
@@ -77,18 +77,17 @@ try {
       await page.locator(".project").first().click({ timeout: 5000 });
       assert(await page.locator("dialog[open]").isVisible());
       await page.keyboard.press("Escape");
-      await go(".archive");
-      for (const f of await page.locator(".archive button.pill").all()) {
-        await f.click();
-        assert((await page.locator(".archive .row").count()) > 0);
+      await go("#archive");
+      const seen = new Set();
+      for (let i = 0; i < 18; i++) {
+        seen.add(await page.locator(".deckPage h4").innerText());
+        await page.getByRole("button", {name:"Next project"}).click();
       }
-      await page.locator(".archive button.pill").first().click();
-      assert.equal(await page.locator(".archive .row").count(), 18);
-      for (const row of await page.locator("button.row").all()) {
-        await row.click();
-        console.log(await page.locator("#case").innerText());
-        await page.keyboard.press("Escape");
-      }
+      assert.equal(seen.size,18);
+      await page.locator(".deckTop select").selectOption("2");
+      await page.getByRole("button",{name:"Open project"}).click();
+      assert.equal(await page.locator("#case").innerText(), await page.locator(".deckPage h4").innerText());
+      await page.keyboard.press("Escape");
       await go("#playground");
       await page.waitForSelector(".lab canvas");
       await snap("lab");

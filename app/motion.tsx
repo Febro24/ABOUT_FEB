@@ -113,11 +113,6 @@ export default function Motion() {
           },
         },
       );
-      gsap.from(".orbit path", {
-        strokeDasharray: 1900,
-        strokeDashoffset: 1900,
-        duration: 3,
-      });
     });
     const loader = $(".loader"),
       word = $(".loader strong"),
@@ -170,7 +165,7 @@ export default function Motion() {
           1.55,
         )
         .fromTo(
-          ".portrait img",
+          ".heroSketch svg",
           { scale: 1.08 },
           { scale: 1, duration: 1 },
           1.5,
@@ -220,7 +215,7 @@ export default function Motion() {
       }
       if (scrollY < innerHeight) {
         const x = e.clientX / innerWidth - 0.5;
-        gsap.to(".portrait img", {
+        gsap.to(".heroSketch svg", {
           x: x * 18,
           duration: 0.7,
           overwrite: "auto",

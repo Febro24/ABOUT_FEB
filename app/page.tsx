@@ -38,25 +38,111 @@ export default function Home() {
               ROY<b>.</b>
             </span>
           </h1>
-          <div className="portrait">
-            <Image
-              src={p.photos.hero}
-              width={1600}
-              height={1200}
-              preload
-              alt="Feba Roy"
-            />
+          <div className="heroSketch" aria-hidden="true">
+            <svg
+              viewBox="0 0 480 400"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <pattern
+                  id="pad"
+                  width="20"
+                  height="20"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle cx="2" cy="2" r="1" fill="#ad8672" />
+                </pattern>
+              </defs>
+              <g transform="rotate(-6 240 200)">
+                <rect
+                  x="42"
+                  y="36"
+                  width="382"
+                  height="315"
+                  rx="4"
+                  fill="#d9bfaa"
+                  transform="rotate(4 240 200)"
+                />
+                <rect
+                  x="37"
+                  y="28"
+                  width="382"
+                  height="315"
+                  rx="4"
+                  fill="#fff8e9"
+                  stroke="#ac8b78"
+                />
+                <rect
+                  x="37"
+                  y="28"
+                  width="382"
+                  height="315"
+                  fill="url(#pad)"
+                  opacity=".4"
+                />
+                <path
+                  d="M158 19l119 2-2 26-118-3z"
+                  fill="#d4b78c"
+                  opacity=".8"
+                />
+                <text
+                  x="60"
+                  y="70"
+                  fill="#842b32"
+                  fontSize="13"
+                  fontFamily="monospace"
+                >
+                  EmoDraw / gesture study
+                </text>
+                <g
+                  className="rabbit"
+                  stroke="#932a34"
+                  strokeWidth="4"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                >
+                  <path
+                    id="rabbitLine"
+                    pathLength="1"
+                    d="M124 244 C99 244 99 213 117 211 C124 209 128 215 130 219 C139 183 161 165 194 162 C192 145 179 113 179 89 C180 63 200 84 211 108 L228 143 C228 122 232 88 241 78 C258 60 259 91 255 111 L249 146 C269 148 282 157 289 173 Q310 181 298 191 Q291 203 270 203 C262 223 246 237 224 243 Q241 250 230 255 L155 255 Q133 257 124 244 Z"
+                  />
+                  <path d="M169 239q28-9 13-29m92-23 23-5m-23 10 26 1m-64-62 10-34m-34 32-18-33" />
+                  <circle cx="273" cy="171" r="3" fill="#932a34" />
+                </g>
+                <path
+                  d="M113 267q77-8 161-1m-134 5q56-4 99-2"
+                  stroke="#ab8272"
+                  strokeLinecap="round"
+                />
+                <g fill="#932a34">
+                  <path d="M331 112l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" />
+                  <circle cx="352" cy="111" r="2" />
+                </g>
+                <circle className="inkTip" r="4" fill="#bc323c">
+                  <animateMotion
+                    dur="5s"
+                    repeatCount="indefinite"
+                    keyPoints="0;1;1"
+                    keyTimes="0;.72;1"
+                    calcMode="linear"
+                  >
+                    <mpath href="#rabbitLine" />
+                  </animateMotion>
+                </circle>
+                <text
+                  x="60"
+                  y="315"
+                  fill="#842b32"
+                  fontFamily="Instrument Serif,serif"
+                  fontStyle="italic"
+                  fontSize="23"
+                >
+                  Draw a rabbit in the air.
+                </text>
+              </g>
+            </svg>
           </div>
-          <svg className="orbit" viewBox="0 0 1000 800" aria-hidden>
-            <g transform="rotate(-26 500 400)" fill="none" stroke="#cfbaff">
-              <path
-                d="M45 400a455 158 0 0 0 910 0 M45 400a455 158 0 0 1 242-140"
-                opacity=".52"
-              />
-              <circle r="6" cx="807" cy="517" fill="white" />
-              <circle r="4" cx="88" cy="467" fill="white" />
-            </g>
-          </svg>
           <div className="pitch">
             <h2>
               {p.headline}

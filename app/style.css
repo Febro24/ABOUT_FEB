@@ -1148,3 +1148,22 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline-color:#8e29
  to {clip-path:circle(150vmax at var(--tap-x,50%) var(--tap-y,50%))}
 }
 @media(prefers-reduced-motion:reduce){.projectSplash[open]{animation:none}}
+
+.heroSketch {position:absolute;width:min(53vw,88svh);left:45%;top:50%;translate:0 -50%;pointer-events:none}
+.heroSketch svg {width:100%;overflow:visible;filter:drop-shadow(0 15px 20px #60312122)}
+#rabbitLine {stroke-dasharray:1;animation:sketchRabbit 5s linear infinite}
+@keyframes sketchRabbit {0%{stroke-dashoffset:1}72%,100%{stroke-dashoffset:0}}
+.deck {max-width:850px;margin:auto;background:#fff7e8;border:1px solid var(--rule);box-shadow:5px 6px 0 #ddc5b0;padding:clamp(20px,4vw,55px)}
+.deckTop,.deckNav {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.deckTop {border-bottom:1px solid var(--rule);padding-bottom:18px;flex-wrap:wrap}
+.deckTop select {padding:7px;color:var(--lav);border-bottom:1px solid currentColor}
+.deckCard {padding:32px 0;touch-action:pan-y}
+.deckPage {min-height:175px;animation:turnCard .32s ease-out}
+.deckPage h4 {font:400 clamp(39px,5vw,78px)/1.1 'Instrument Serif',serif;margin:10px 0}
+.deckPage p {max-width:55ch;margin-bottom:20px}
+.deckNav {justify-content:flex-end;border-top:1px solid var(--rule);padding-top:16px}
+.deckNav span {margin-right:auto;font:14px monospace;color:var(--lav)}
+.deckNav button {border:1px solid var(--rule);border-radius:50%;padding:12px;color:var(--lav)}
+@keyframes turnCard {from{opacity:.2;transform:translateX(16px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.heroSketch{width:min(79vw,40svh);left:auto;right:-3%;top:48%}.deckPage{min-height:205px}}
+@media(prefers-reduced-motion:reduce){.inkTip{display:none}}
