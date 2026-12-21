@@ -1,0 +1,9 @@
+/*.jpeg
+/*.pdf
+.tmp/
+Feba-Roy-Portfolio.zip
+.npm/
+test-results/
+.env*
+node_modules/
+.next/
