@@ -67,7 +67,7 @@ export default function Network() {
         [0.85, 0.5, score],
       ].map(([a, b, v]) => [w * a, H * b, v]);
       for (let j = 0; j < 86; j++) {
-        g.fillStyle = "#c5aeff66";
+        g.fillStyle = "#a12d3666";
         g.fillRect(
           ((j * 73.7) % w) + dx * 2,
           ((j * 31.8) % H) + 6 * Math.sin(j + t * 0.001) + dy * 2,
@@ -89,9 +89,9 @@ export default function Network() {
         g.beginPath();
         g.moveTo(u, v);
         g.lineTo(r, s);
-        g.strokeStyle = "#aa87ee77";
+        g.strokeStyle = "#a12d3677";
         g.stroke();
-        g.fillStyle = "#efe5ff";
+        g.fillStyle = "#862c32";
         g.beginPath();
         g.arc(u + k * (r - u), v + k * (s - v), 2 + n * 3, 0, 7);
         g.fill();
@@ -99,14 +99,14 @@ export default function Network() {
       nodes.forEach(([u, v, n], i) => {
         g.beginPath();
         g.arc(u, v, Math.min(w * 0.079, 35), 0, 7);
-        g.shadowColor = "#8956ff";
+        g.shadowColor = "#a12d36";
         g.shadowBlur = 12 + n * 23;
-        g.fillStyle = "#29164a";
+        g.fillStyle = "#f4ede2";
         g.fill();
         g.shadowBlur = 0;
-        g.strokeStyle = "#c5aeff";
+        g.strokeStyle = "#a12d36";
         g.stroke();
-        g.fillStyle = "white";
+        g.fillStyle = "#321d1b";
         g.font = "14px monospace";
         g.textAlign = "center";
         g.fillText(n.toFixed(2), u, v + 5);

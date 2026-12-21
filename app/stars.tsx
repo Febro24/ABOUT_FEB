@@ -50,7 +50,7 @@ export default function Stars() {
     const dots = new Points(
       geo(xyz),
       new PointsMaterial({
-        color: 0xd9c9ff,
+        color: 0xa12d36,
         size: 0.006,
         transparent: true,
         opacity: 0.76,
@@ -59,7 +59,7 @@ export default function Stars() {
     const edges = new LineSegments(
       geo(lines),
       new LineBasicMaterial({
-        color: 0xb795ff,
+        color: 0xb55a50,
         transparent: true,
         opacity: 0.2,
       }),

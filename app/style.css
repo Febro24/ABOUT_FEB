@@ -1096,3 +1096,36 @@ body:has(.controls, .restore) .cursor {
     display: none;
   }
 }
+
+/* Warm paper and oxblood palette */
+:root { --bg:#f4ede2; --fg:#321d1b; --lav:#a12d36; --v:#a12d36; --rule:#612d2428; color-scheme:light }
+p,dd,footer,.heroFoot { color:#67514b }
+.hero { background:radial-gradient(ellipse 42% 65% at 73% 48%,#dbafa0 0%,#ead8ca 55%,transparent 90%),#f4ede2 }
+.hero:before { background:radial-gradient(ellipse 27% 50% at var(--light,68%) 48%,#ae39422e,transparent) }
+.role,.role span:first-child { color:#8e2933 }
+nav a:last-child,.pill { border-color:#713e3a66 }
+.primary,.pill[aria-pressed=true],.hello { background:#982d35;color:#fff8ef }
+.pill:hover,.hello:hover,nav a:last-child:hover { background:#77232b;color:#fff8ef }
+.portrait { filter:drop-shadow(0 0 32px #a12d3629) }
+.orbit { color:#a12d36 }
+.orbit g { stroke:#a12d36 }
+.orbit circle { fill:#a12d36;filter:drop-shadow(0 0 5px #a12d36) }
+.stage { background:#eadfd2 }
+details>p { color:#493430 }
+.diagram { background:radial-gradient(#873e3422 1px,transparent 1px) center/20px 20px,radial-gradient(ellipse,#ead0c1,#f5ece1) }
+.projectText small,.project:hover,.diagram { color:#8e2933 }
+.query em,.query code,.sheets div { background:#f7eee4 }
+dialog,dialog>button,.controls { background:#f4ede2;color:#321d1b }
+dialog::backdrop { background:#39201bcc }
+.lab canvas { background:radial-gradient(ellipse,#c9746550,transparent 70%) }
+.icons svg { fill:#735c53 }
+#contact { background:radial-gradient(ellipse at 14% 60%,#e7c6b9,transparent 58%),#f4ede2 }
+form input,textarea { border-color:#713e3a66 }
+.cursor { border-color:#a12d36aa }
+button:focus-visible,a:focus-visible,summary:focus-visible { outline-color:#8e2933 }
+@media(min-width:761px) { .actions .pill:not(.primary) { background:#f4ede2bb } }
+@media(max-width:760px) {
+ .hero { background:radial-gradient(ellipse 70% 42% at 75% 40%,#d49a8d,#ead8ca 58%,transparent),#f4ede2 }
+ nav.expanded { background:#f4ede2 }
+ .pitch h2 { text-shadow:none }
+}

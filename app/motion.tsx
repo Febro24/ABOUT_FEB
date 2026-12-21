@@ -102,9 +102,9 @@ export default function Motion() {
         );
       gsap.fromTo(
         "#playground",
-        { backgroundColor: "#08080a" },
+        { backgroundColor: "#f4ede2" },
         {
-          backgroundColor: "#161123",
+          backgroundColor: "#ead6c8",
           scrollTrigger: {
             trigger: "#playground",
             start: "top bottom",
