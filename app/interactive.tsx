@@ -92,12 +92,32 @@ function Diagram({ index }: { index: number }) {
     </div>
   );
 }
+const entries = [
+  ...projects.map((project) => ({
+    title: project.title,
+    repo: project.repo,
+    summary: project.summary,
+    tags: project.tags,
+  })),
+  ...archive.map(([title, repo, summary, tags]) => ({
+    title,
+    repo,
+    summary,
+    tags,
+  })),
+];
 export function Work() {
   const [filter, set] = useState(0),
     [index, select] = useState(0),
     ref = useRef<HTMLDialogElement>(null);
   const project = projects[index];
-  function show(i: number) {
+  const entry = entries[index];
+  function show(i: number, event: React.MouseEvent<HTMLButtonElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = event.detail ? event.clientX : bounds.left + bounds.width / 2;
+    const y = event.detail ? event.clientY : bounds.top + bounds.height / 2;
+    ref.current?.style.setProperty("--tap-x", x + "px");
+    ref.current?.style.setProperty("--tap-y", y + "px");
     select(i);
     ref.current?.showModal();
   }
@@ -115,7 +135,7 @@ export function Work() {
             <button
               key={a.repo}
               className="project"
-              onClick={() => show(i)}
+              onClick={(event) => show(i, event)}
               style={{ "--ink": a.color } as React.CSSProperties}
             >
               <Diagram index={i} />
@@ -156,49 +176,61 @@ export function Work() {
             </button>
           ))}
         </div>
-        {projects.map(
-          (a, i) =>
-            (!filter || a.tags.includes(filter)) && (
-              <button className="row" key={a.repo} onClick={() => show(i)}>
-                {a.title}
-                <Plus />
-              </button>
-            ),
-        )}
-        {archive.map(
-          ([title, repo, desc, tags]) =>
-            (!filter || tags.includes(filter)) && (
-              <a
-                className="row extra"
-                href={repo ? p.github + "/" + repo : p.linkedin}
-                key={title}
-              >
-                <span>{title}</span>
-                <p>{desc}</p>
-                <ArrowUpRight />
-              </a>
-            ),
-        )}
+        <ul className="archiveList">
+          {entries.map(
+            (item, i) =>
+              (!filter || item.tags.includes(filter)) && (
+                <li key={item.title}>
+                  <button
+                    className="row"
+                    aria-haspopup="dialog"
+                    onClick={(event) => show(i, event)}
+                  >
+                    {item.title}
+                    <Plus aria-hidden />
+                  </button>
+                </li>
+              ),
+          )}
+        </ul>
       </div>
-      <dialog data-lenis-prevent ref={ref} aria-labelledby="case">
+      <dialog
+        className="projectSplash"
+        data-lenis-prevent
+        ref={ref}
+        aria-labelledby="case"
+      >
         <button aria-label="Close" onClick={() => ref.current?.close()}>
           <X />
         </button>
-        <small>{project.stack}</small>
-        <h3 id="case">{project.title}</h3>
-        {[
-          ["Question", project.problem],
-          ["How I built it", project.process],
-          ["Outcome", project.result],
-        ].map(([k, v]) => (
-          <div key={k}>
-            <h4>{k}</h4>
-            <p>{v}</p>
-          </div>
-        ))}
-        <a className="pill primary" href={p.github + "/" + project.repo}>
-          View on GitHub <ArrowUpRight />
-        </a>
+        <div className="splashContent">
+          <small>
+            {project?.stack ??
+              entry.tags.map((tag) => filters[tag]).join(" ? ")}
+          </small>
+          <h3 id="case">{entry.title}</h3>
+          {project ? (
+            [
+              ["Question", project.problem],
+              ["How I built it", project.process],
+              ["Outcome", project.result],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <h4>{k}</h4>
+                <p>{v}</p>
+              </div>
+            ))
+          ) : (
+            <p>{entry.summary}</p>
+          )}
+          <a
+            className="pill primary"
+            href={entry.repo ? p.github + "/" + entry.repo : p.linkedin}
+          >
+            {entry.repo ? "View on GitHub" : "View on LinkedIn"}{" "}
+            <ArrowUpRight />
+          </a>
+        </div>
       </dialog>
     </section>
   );

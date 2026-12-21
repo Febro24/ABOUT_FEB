@@ -1129,3 +1129,22 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline-color:#8e29
  nav.expanded { background:#f4ede2 }
  .pitch h2 { text-shadow:none }
 }
+
+.archiveList { border-bottom:1px solid var(--rule); }
+.archiveList .row { font-family:"Instrument Serif",serif; font-size:clamp(30px,3vw,52px); padding:12px 0; }
+.projectSplash[open] {
+ position:fixed; inset:0; margin:0; width:100%; height:100dvh; max-width:none; max-height:none;
+ background:#842b32; color:#fff3df; border:0; overflow:auto;
+ padding:clamp(64px,12vh,140px) var(--pad); animation:splashReveal .52s cubic-bezier(.24,.7,.25,1) both;
+}
+.projectSplash::backdrop {background:transparent;backdrop-filter:none}
+.projectSplash .splashContent {max-width:720px;margin:auto}
+.projectSplash h3 {font:400 clamp(52px,8vw,112px)/1 'Instrument Serif',serif;margin:.25em 0}
+.projectSplash p,.projectSplash small {color:#ffead6}
+.projectSplash .primary,.projectSplash>button {background:#fff0db;color:#612127}
+.projectSplash>button {top:24px;right:var(--pad)}
+@keyframes splashReveal {
+ from {clip-path:circle(0 at var(--tap-x,50%) var(--tap-y,50%))}
+ to {clip-path:circle(150vmax at var(--tap-x,50%) var(--tap-y,50%))}
+}
+@media(prefers-reduced-motion:reduce){.projectSplash[open]{animation:none}}
