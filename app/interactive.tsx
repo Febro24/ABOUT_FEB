@@ -1,9 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { ArrowUpRight, Copy, Menu, X, Plus } from "lucide-react";
-import { motion, MotionConfig } from "motion/react";
 import { person as p, filters, projects, demo, archive } from "./data";
 export const Atmosphere = dynamic(() => import("./stars"), { ssr: false });
 const Network = dynamic(() => import("./network"), {
@@ -226,62 +224,6 @@ export function Lab() {
       </h2>
       <p>Go ahead. Play with it.</p>
       <div className="lab">{load && <Network />}</div>
-    </section>
-  );
-}
-export function Gallery() {
-  const [i, set] = useState(0),
-    ref = useRef<HTMLDialogElement>(null),
-    photos = p.photos.gallery;
-  return (
-    <section className="blockSection">
-      <small>07 / Personal frames</small>
-      <h2>
-        Life between
-        <br />
-        <i>the lines.</i>
-      </h2>
-      <MotionConfig reducedMotion="user">
-        <div className="gallery">
-          {photos.map(([src, alt], n) => (
-            <motion.button
-              drag
-              dragMomentum={false}
-              dragConstraints={{ left: -45, right: 45, top: -40, bottom: 40 }}
-              whileDrag={{ zIndex: 4 }}
-              key={src}
-              onTap={() => {
-                set(n);
-                ref.current?.showModal();
-              }}
-              onClick={(e) => {
-                if (!e.detail) {
-                  set(n);
-                  ref.current?.showModal();
-                }
-              }}
-            >
-              <Image
-                src={src}
-                alt={alt}
-                fill
-                sizes="(max-width:760px) 48vw,25vw"
-              />
-            </motion.button>
-          ))}
-        </div>
-      </MotionConfig>
-      <dialog className="viewer" ref={ref} aria-label="Expanded photo">
-        <button aria-label="Close" onClick={() => ref.current?.close()}>
-          <X />
-        </button>
-        <Image
-          src={photos[i][0]}
-          width={1200}
-          height={1600}
-          alt={photos[i][1]}
-        />
-      </dialog>
     </section>
   );
 }

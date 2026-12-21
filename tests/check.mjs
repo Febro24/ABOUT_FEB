@@ -96,10 +96,8 @@ try {
       assert.equal(await page.locator(".lab h3").innerText(), "Close together");
       await page.locator(".lab button").click();
       assert.equal(await page.locator(".lab h3").innerText(), "Far apart");
-      await go(".gallery");
-      await page.locator(".gallery button").first().click();
-      await page.waitForSelector(".viewer[open]", { timeout: 4000 });
-      await page.keyboard.press("Escape");
+      assert.equal(await page.locator(".gallery, #contact img").count(), 0);
+      assert.equal(await page.getByText(/Personal frames/i).count(), 0);
       await go("#contact");
       await snap("contact");
       await page.locator("form input[type=email]").fill("test@example.org");

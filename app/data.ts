@@ -22,16 +22,6 @@ export const person = {
   photos: {
     hero: "/2.webp",
     about: "/3.webp",
-    closing: "/10.webp",
-    gallery: [
-      ["/8.webp", "By a colourful bird mural"],
-      ["/5.webp", "Adjusting a red sari in the sun"],
-      ["/0.webp", "A quiet café moment"],
-      ["/4.webp", "Flowers by the staircase"],
-      ["/9.webp", "Camera in hand"],
-      ["/6.webp", "Outdoors in a red sari"],
-      ["/7.webp", "Mirror self-portrait"],
-    ],
   },
 };
 export const journey = [

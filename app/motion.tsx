@@ -91,9 +91,7 @@ export default function Motion() {
         },
       });
       gsap.utils
-        .toArray<HTMLElement>(
-          "details,.blockSection h2,.awards article,.gallery button",
-        )
+        .toArray<HTMLElement>("details,.blockSection h2,.awards article")
         .forEach((el) =>
           gsap.from(el, {
             y: 24,
@@ -171,7 +169,12 @@ export default function Motion() {
           { yPercent: 0, opacity: 1, stagger: 0.08, duration: 0.62 },
           1.55,
         )
-        .fromTo(".portrait img", { scale: 1.08 }, { scale: 1, duration: 1 }, 1.5);
+        .fromTo(
+          ".portrait img",
+          { scale: 1.08 },
+          { scale: 1, duration: 1 },
+          1.5,
+        );
     }
     function skip() {
       intro?.progress(1);
@@ -217,7 +220,11 @@ export default function Motion() {
       }
       if (scrollY < innerHeight) {
         const x = e.clientX / innerWidth - 0.5;
-        gsap.to(".portrait img", { x: x * 18, duration: 0.7, overwrite: "auto" });
+        gsap.to(".portrait img", {
+          x: x * 18,
+          duration: 0.7,
+          overwrite: "auto",
+        });
         gsap.to("h1", { x: -x * 10, duration: 0.65, overwrite: true });
       }
     }

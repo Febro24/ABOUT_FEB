@@ -1,6 +1,6 @@
 # Feba Roy · Portfolio
 
-Next.js App Router, TypeScript, Tailwind, GSAP ScrollTrigger, Lenis, Motion, Three.js and Canvas. The site bundles Manrope and Instrument Serif locally.
+Next.js App Router, TypeScript, Tailwind, GSAP ScrollTrigger, Lenis, Three.js and Canvas. The site bundles Manrope and Instrument Serif locally.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ Open http://localhost:3000. For a production preview run `npm run build` followe
 
 Edit `app/data.ts` to update identity, links, photos, education, roles, awards, skills, featured projects and archive. Tags are indexes into the filters array. The first four visual studies use the corresponding diagrams in `app/interactive.tsx`. Each additional archive row links to a public repository, except Bloom, which links to the LinkedIn profile where the team shared it. Public sources include [Febro24](https://github.com/Febro24), [Feba’s activity](https://in.linkedin.com/in/febaroy) and the [EmoDraw demo](https://www.linkedin.com/posts/febaroy_ai-computervision-opencv-activity-7341852661102571520-uiJN). Engagement figures are rounded down from a public snapshot.
 
-The public PDF has the phone number removed and project links corrected. Keep original files outside the public folder. The 1600 × 1200 hero uses a hand-traced mask in `public/profile.svg`. Update that outline if you change the portrait. The supplied passport-style photo is unused.
+The public PDF has the phone number removed and project links corrected. Keep original files outside the public folder. The 1600 × 1200 hero uses a hand-traced mask in `public/profile.svg`. Update that outline if you change the portrait. Only the hero and About portraits are included in the public build.
 
 ## Contact
 
@@ -31,7 +31,7 @@ Restart Next after editing. The recipient comes from `person.email`. The visitor
 
 ## Recording
 
-Open `/?showcase=true` or press **S**. **Space** toggles playback, **H** hides or restores controls and **Escape** exits. Tap the lower-right corner to restore hidden controls on mobile. Replay starts the 25-second tour again. The recording omits the long archive, toolkit, recognition and gallery. The normal intro is session-only. Reduced motion skips the intro, smooth scrolling, WebGL effects and pinning.
+Open `/?showcase=true` or press **S**. **Space** toggles playback, **H** hides or restores controls and **Escape** exits. Tap the lower-right corner to restore hidden controls on mobile. Replay starts the 25-second tour again. The recording omits the long archive, toolkit and recognition. The normal intro is session-only. Reduced motion skips the intro, smooth scrolling, WebGL effects and pinning.
 
 ## Checks
 

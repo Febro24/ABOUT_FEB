@@ -60,7 +60,7 @@ b {
 i,
 .loader strong {
   font:
-    italic 1.13em/0.94 "Instrument Serif",
+    italic 1.04em/0.94 "Instrument Serif",
     serif;
   letter-spacing: -0.035em;
 }
@@ -81,7 +81,11 @@ h3,
   letter-spacing: -0.068em;
 }
 h2 {
-  font-size: clamp(55px, 6.7vw, 132px);
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  letter-spacing: -0.032em;
+  line-height: 0.96;
+  font-size: clamp(60px, 7.6vw, 148px);
   margin: 26px 0 36px;
 }
 h3 {
@@ -209,22 +213,27 @@ nav a:last-child {
   color: #ae85ff;
 }
 h1 {
-  font-size: calc(17.2 * var(--unit));
-  line-height: 0.84;
-  letter-spacing: -0.068em;
-  font-weight: 800;
+  font-family: "Instrument Serif", serif;
+  font-size: calc(19.4 * var(--unit));
+  line-height: 0.765;
+  letter-spacing: -0.044em;
+  font-weight: 400;
   margin-left: -0.06em;
 }
 h1 span {
   display: block;
 }
 h1 span + span {
+  font-style: italic;
+  letter-spacing: -0.055em;
+  padding-left: 0.16em;
   position: relative;
   z-index: 3;
 }
 h1 b {
   font-weight: inherit;
-  margin-left: -0.03em;
+  margin-left: -0.09em;
+  color: var(--lav);
 }
 .pitch {
   margin-top: calc(var(--unit) * 2.1);
@@ -232,6 +241,8 @@ h1 b {
   z-index: 4;
 }
 .pitch h2 {
+  font-family: "Manrope Variable", sans-serif;
+  font-weight: 550;
   font-size: clamp(32px, calc(3.05 * var(--unit)), 68px);
   letter-spacing: -0.05em;
   margin: 0;
@@ -345,8 +356,7 @@ footer a,
   aspect-ratio: 4/5;
   overflow: hidden;
 }
-.aboutPhoto img,
-.gallery img {
+.aboutPhoto img {
   object-fit: cover;
 }
 .bio {
@@ -444,7 +454,10 @@ details > p {
   color: var(--ink);
 }
 .project h3 {
-  font-size: 5vw;
+  font:
+    400 5.6vw/1 "Instrument Serif",
+    serif;
+  letter-spacing: -0.025em;
 }
 .project p {
   max-width: 34ch;
@@ -672,8 +685,7 @@ input {
   fill: var(--brand);
   transform: translateY(-7px);
 }
-.awards,
-.gallery {
+.awards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 2vw;
@@ -686,56 +698,24 @@ input {
 .awards article:hover {
   padding-left: 13px;
 }
-.gallery {
-  grid-template-columns: repeat(4, 1fr);
-  padding: 38px 0;
-}
-.gallery button {
-  position: relative;
-  aspect-ratio: 4/5;
-  rotate: -4deg;
-  border: 7px solid var(--fg);
-  border-bottom-width: 29px;
-  touch-action: pan-y;
-}
-.gallery button:nth-child(even) {
-  rotate: 5deg;
-  top: 25px;
-}
-.gallery button:hover {
-  z-index: 2;
-  scale: 1.04;
-}
-.gallery img {
-  filter: grayscale(0.7);
-  transition: filter 0.5s;
-}
-.gallery button:hover img {
-  filter: none;
-}
-.viewer {
-  padding: 0;
-}
-.viewer img {
-  width: auto;
-  max-height: 85svh;
-  object-fit: contain;
-}
 #contact {
   min-height: 100svh;
-  padding-bottom: 32px;
-  background: radial-gradient(ellipse at 75% 48%, #372056, transparent 42%);
+  display: flex;
+  flex-direction: column;
+  padding-block: 8svh 32px;
+  background: radial-gradient(ellipse at 14% 60%, #251839, transparent 58%);
 }
-.closing {
-  height: 70svh;
-  mask-image: linear-gradient(black 70%, transparent);
+#contact .duo {
+  flex: 1;
+  align-items: center;
 }
-.closing img {
-  height: 100%;
-  width: 100%;
-  object-fit: contain;
-  filter: grayscale(1);
-  mask-image: radial-gradient(ellipse closest-side, black 58%, transparent);
+#contact h2 {
+  font-size: min(9.35vw, 18svh);
+  line-height: 0.94;
+  margin-bottom: 0;
+}
+.contactDetails {
+  min-width: 0;
 }
 .links {
   gap: 18px;
@@ -743,7 +723,9 @@ input {
   font-size: 14px;
 }
 .links a:first-child {
-  font-size: 20px;
+  width: 100%;
+  font-size: clamp(23px, 2.6vw, 52px);
+  letter-spacing: -0.045em;
 }
 form {
   display: flex;
@@ -981,8 +963,8 @@ body:has(.controls, .restore) .cursor {
     margin-bottom: 20px;
   }
   h1 {
-    font-size: min(25vw, 16svh);
-    line-height: 0.88;
+    font-size: min(29vw, 16svh);
+    line-height: 0.8;
   }
   .portrait {
     width: min(160vw, 86svh);
@@ -1008,6 +990,8 @@ body:has(.controls, .restore) .cursor {
     padding-top: 12px;
   }
   .pitch h2 {
+    font-family: "Manrope Variable", sans-serif;
+    font-weight: 550;
     font-size: clamp(32px, 8vw, 44px);
     text-shadow: 0 1px 16px #000;
   }
@@ -1070,43 +1054,23 @@ body:has(.controls, .restore) .cursor {
   .lab canvas {
     height: 265px;
   }
-  .gallery {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6vw 3vw;
-  }
-  .gallery button {
-    border-width: 4px;
-    border-bottom-width: 17px;
-  }
   #contact {
-    position: relative;
-    isolation: isolate;
-    padding-bottom: 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    padding-block: 64px 22px;
   }
-  .closing {
-    position: absolute;
-    inset: 0 0 auto auto;
-    z-index: -1;
-    width: 64%;
-    height: 49%;
-    opacity: 0.53;
-  }
-  .closing img {
-    object-fit: cover;
+  #contact .duo {
+    align-content: center;
+    gap: 44px;
   }
   #contact h2 {
-    margin: 14svh 0 40px;
-    font-size: 13vw;
-    text-shadow: 0 2px 20px #000;
+    margin: 24px 0 0;
+    font-size: min(17vw, 105px);
   }
   .links {
-    gap: 12px;
+    gap: 14px;
+    font-size: 13px;
   }
   .links a:first-child {
-    font-size: 17px;
+    font-size: clamp(24px, 6.9vw, 36px);
   }
   .hello {
     width: 95px;

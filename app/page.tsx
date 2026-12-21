@@ -14,14 +14,7 @@ import {
 import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { person as p, journey, skills, awards } from "./data";
-import {
-  Navigation,
-  Work,
-  Gallery,
-  Contact,
-  Lab,
-  Atmosphere,
-} from "./interactive";
+import { Navigation, Work, Contact, Lab, Atmosphere } from "./interactive";
 import Motion from "./motion";
 
 export default function Home() {
@@ -211,11 +204,10 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <Gallery />
       <section id="contact" className="blockSection">
         <div className="duo">
           <div>
-            <small>08 / Contact</small>
+            <small>07 / Contact</small>
             <h2>
               Let’s build
               <br />
@@ -223,16 +215,9 @@ export default function Home() {
               <br />
               <i>meaningful.</i>
             </h2>
-            <Contact />
           </div>
-          <div className="closing">
-            <Image
-              loading="eager"
-              src={p.photos.closing}
-              alt="Portrait of Feba in black"
-              width={899}
-              height={1599}
-            />
+          <div className="contactDetails">
+            <Contact />
           </div>
         </div>
         <footer>
